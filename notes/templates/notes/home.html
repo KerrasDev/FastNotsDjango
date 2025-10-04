@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to Writing Notes Fast</h1>
+    <p class="lead">A simple and fast way to write and manage your notes.</p>
+    <hr class="my-4">
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}!</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'note_list' %}" role="button">View Your Notes</a>
+        <a class="btn btn-success btn-lg" href="{% url 'note_create' %}" role="button">Create New Note</a>
+    {% else %}
+        <p>Please sign up or log in to start writing notes.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}" role="button">Login</a>
+        <a class="btn btn-success btn-lg" href="{% url 'signup' %}" role="button">Sign Up</a>
+    {% endif %}
+</div>
+{% endblock %}

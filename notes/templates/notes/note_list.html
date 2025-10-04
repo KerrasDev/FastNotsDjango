@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Notes{% endblock %}
+
+{% block content %}
+<h2>Your Notes</h2>
+<a href="{% url 'note_create' %}" class="btn btn-success mb-3">Create New Note</a>
+
+{% if notes %}
+    <div class="row">
+        {% for note in notes %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ note.title }}</h5>
+                        <p class="card-text">{{ note.content|truncatewords:20 }}</p>
+                        <a href="{% url 'note_detail' note.pk %}" class="btn btn-primary">Read More</a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        Created: {{ note.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You haven't created any notes yet.</p>
+{% endif %}
+{% endblock %}
